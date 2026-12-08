@@ -18,7 +18,7 @@ Release notes live in [CHANGELOG.md](./CHANGELOG.md) and on the GitHub releases 
 
 ## Quick start
 
-You need Python 3.10+ and [Poetry](https://python-poetry.org/docs/#installation). The Claude Code CLI comes bundled with the SDK, so Node.js and npm are not needed.
+You need Python 3.11+ and [Poetry](https://python-poetry.org/docs/#installation). The Claude Code CLI comes bundled with the SDK, so Node.js and npm are not needed.
 
 ```bash
 git clone https://github.com/ttlequals0/claude-code-openai-wrapper
@@ -55,7 +55,7 @@ docker run -d -p 8000:8000 \
 docker run -d -p 8000:8000 \
   -v ~/.claude:/root/.claude \
   --name claude-wrapper \
-  ttlequals0/claude-code-openai-wrapper:2.14.0
+  ttlequals0/claude-code-openai-wrapper:2.14.1
 
 # Or build locally (prod stage is the default target)
 docker build --platform linux/amd64 -t claude-wrapper:local .

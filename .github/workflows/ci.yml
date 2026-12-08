@@ -23,8 +23,8 @@ jobs:
       # to see whether a regression is specific to a single interpreter.
       fail-fast: false
       matrix:
-        # pyproject.toml pins python = "^3.10"; test every supported minor.
-        python-version: ["3.10", "3.11", "3.12"]
+        # pyproject.toml pins python = "^3.11"; test every supported minor.
+        python-version: ["3.11", "3.12"]
 
     steps:
       - uses: actions/checkout@v6

@@ -5,6 +5,38 @@ All notable changes to the Claude Code OpenAI Wrapper project will be documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.14.1] - 2026-12-07
+
+### Changed
+
+- `claude-agent-sdk` pinned to 0.2.190 (bundled Claude CLI 2.1.337), up from
+  0.2.180 (CLI 2.1.321). Folds the automated bump PRs #66, #67, #68 and #69.
+  The SDK now passes option values to the CLI as `--flag=value`, so a custom
+  system prompt reaches it as `--system-prompt=<text>`. Behavior is unchanged.
+  `RateLimitEvent` and `RateLimitInfo` are unchanged.
+- Python 3.10 support dropped: the minimum is now 3.11 (`python = "^3.11"`,
+  black `target-version` py311, CI matrix 3.11 and 3.12, README). Python 3.10
+  reached end of life in October 2026, the image runs 3.12, and the newest
+  `uvicorn`, `sse-starlette`, `fastapi` and `black` releases require 3.11.
+- Direct dependency lines raised: `uvicorn` ^0.32.0 to ^0.56.0, `httpx`
+  ^0.27.2 to ^0.29.0, `sse-starlette` ^2.1.3 to ^3.7.1, `black` ^26.10.1 to
+  ^26.12.0, `mcp` cap `<2.0.0` to `<3.0.0` (locked at 2.3.0, which the SDK's
+  metadata allows), and in the dev group `openai` ^1.0.0 to ^3.66.0 and
+  `mypy` ^1.14.0 to ^2.4.1. `sse-starlette` is not imported by `src/`; it is
+  kept as a direct pin.
+- Lock refreshed to the newest allowed versions, including `fastapi` 0.137.0
+  to 0.165.2, `starlette` 1.3.1 to 1.10.0, `pydantic` 2.13.4 to 2.14.4,
+  `cryptography` 50.0.1 to 51.0.1, `authlib` 1.9.5 to 1.9.11 and
+  `opentelemetry-api` 1.45.2 to 1.46.1. `pip-audit` reports no known
+  vulnerabilities in the resolved dependencies.
+
+### Fixed
+
+- Two tests that read `--system-prompt` as a separate argument now expect
+  the `--system-prompt=<text>` form the SDK emits.
+- `.dockerignore` excludes `.superpowers`, so local scratch files stay out
+  of the image.
+
 ## [2.14.0] - 2026-11-10
 
 ### Added

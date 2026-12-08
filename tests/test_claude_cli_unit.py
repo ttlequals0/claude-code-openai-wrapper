@@ -671,7 +671,7 @@ class TestClaudeCodeCLIRunCompletion:
             transport = SubprocessCLITransport(prompt="Hello", options=opts)
             transport._cli_path = "claude"
             cmd = transport._build_command()
-            assert cmd[cmd.index("--system-prompt") + 1] == "You are helpful"
+            assert "--system-prompt=You are helpful" in cmd
 
     @pytest.mark.asyncio
     async def test_run_completion_tools_disabled_gives_no_builtin_tools(self, cli_instance):

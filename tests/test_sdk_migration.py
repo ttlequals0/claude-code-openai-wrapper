@@ -20,7 +20,7 @@ class TestSystemPromptFormats:
         transport = SubprocessCLITransport(prompt="hi", options=options)
         transport._cli_path = "claude"
         cmd = transport._build_command()
-        assert cmd[cmd.index("--system-prompt") + 1] == "You are a helpful assistant."
+        assert "--system-prompt=You are a helpful assistant." in cmd
 
     def test_preset_system_prompt_format(self):
         """Test preset-based system prompt format."""
