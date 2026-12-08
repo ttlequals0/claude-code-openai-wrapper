@@ -57,3 +57,6 @@ logs
 *.log
 build
 dist
+
+# Agent scratch
+.superpowers
