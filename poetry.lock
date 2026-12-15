@@ -524,18 +524,18 @@ files = [
 
 [[package]]
 name = "claude-agent-sdk"
-version = "0.2.190"
+version = "0.2.194"
 description = "Python SDK for Claude Code"
 optional = false
 python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "claude_agent_sdk-0.2.190-py3-none-macosx_11_0_arm64.whl", hash = "sha256:fc47be7d01732dbdd59cc97f9131c6fa211496e2038d6c8b6217fdc9cca48f7b"},
-    {file = "claude_agent_sdk-0.2.190-py3-none-macosx_11_0_x86_64.whl", hash = "sha256:6ae114d35232564380539dcea381abe961f6fac511564a334f50faa0987bcdb9"},
-    {file = "claude_agent_sdk-0.2.190-py3-none-manylinux_2_17_aarch64.whl", hash = "sha256:fa0a6c908f6874a0712070877d3a4ed35b9813448f1ef0e8d5c6657e9e8288e0"},
-    {file = "claude_agent_sdk-0.2.190-py3-none-manylinux_2_17_x86_64.whl", hash = "sha256:dcc13d12fa9e6eebe830bef1e880174933141cd878e0f7da5d260bb7eab8ef94"},
-    {file = "claude_agent_sdk-0.2.190-py3-none-win_amd64.whl", hash = "sha256:0d40e1bb81156e71863d0e1ac4ab430836d898948b7ec0e55875d9c6eede8a72"},
-    {file = "claude_agent_sdk-0.2.190.tar.gz", hash = "sha256:1e703ec21e9d2890115dc07a002daff5068800fa6a86582293497d2e02b501c4"},
+    {file = "claude_agent_sdk-0.2.194-py3-none-macosx_11_0_arm64.whl", hash = "sha256:1280a8360ea6571fb13245c6d92942a49f87771289b2bf006154a5ea599559c4"},
+    {file = "claude_agent_sdk-0.2.194-py3-none-macosx_11_0_x86_64.whl", hash = "sha256:de6e142470da741e7efcce49cddec5b20d661a0d7e6796183dd5ff7a0bfd11c9"},
+    {file = "claude_agent_sdk-0.2.194-py3-none-manylinux_2_17_aarch64.whl", hash = "sha256:91ed91b4d8f811fb7fbd566107e6c4e755deb6259e354237f618663f9bd51293"},
+    {file = "claude_agent_sdk-0.2.194-py3-none-manylinux_2_17_x86_64.whl", hash = "sha256:648ebce5bd0be9a3aef8f566f9fe64ad1376377da2a4490b29891b3cfa5b2681"},
+    {file = "claude_agent_sdk-0.2.194-py3-none-win_amd64.whl", hash = "sha256:7f5ab8c243a2ab768409487674a47404a5fe8b3200de8e85796feae646da7bd1"},
+    {file = "claude_agent_sdk-0.2.194.tar.gz", hash = "sha256:38874b8aef7ec0f7b26ace29dce3c0843e05578b163677ee3cc2d1d99d2691dd"},
 ]
 
 [package.dependencies]
@@ -3114,4 +3114,4 @@ dev = ["pytest", "setuptools"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "9bf202000507b4fe3375a64f189688dd57de2ede6c2855cb2246c10be36c8e88"
+content-hash = "2deac43ccdd18ae8491397e32feaac7de7e6c6d7095190145c8b72d7aa19b12b"
