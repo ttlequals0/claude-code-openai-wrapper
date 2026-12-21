@@ -35,6 +35,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   to 1.11.2, `mcp` 2.3.0 to 2.4.0, `authlib` 1.9.11 to 1.10.0,
   `python-multipart` 0.0.34 to 0.0.37 and `urllib3` 2.8.0 to 2.8.1.
   Security floors are unchanged.
+- The image builds on `ubuntu:26.04` instead of `python:3.12-slim`. Python
+  stays 3.12 (from the deadsnakes PPA, since Ubuntu 26.04 ships 3.14 only).
+  Trivy reported 18 HIGH findings on the Debian-based image, all OS packages
+  with no Debian fix. The Ubuntu-based image reports 0 HIGH or CRITICAL. The
+  unused `pebble` binary in the base rootfs is removed because it embeds Go
+  dependencies with open HIGH CVEs. The container still runs as root, as
+  before, and the image is about 0.2 GB larger.
 
 ### Removed
 
