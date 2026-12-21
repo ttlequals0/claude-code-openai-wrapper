@@ -6,10 +6,7 @@
 FROM ubuntu:26.04 AS base
 
 # Ubuntu 26.04 ships Python 3.14 only, so 3.12 comes from the deadsnakes PPA.
-# The PPA tooling is purged in the same layer; the PPA source list stays.
-# The upgrade picks up packages Ubuntu has already patched but the published
-# tag predates. pebble ships in the base rootfs, is not dpkg-owned, is unused
-# here and embeds Go dependencies with unfixed HIGH CVEs, so it is deleted.
+# pebble (base rootfs, unused here) embeds Go dependencies with open HIGH CVEs.
 RUN apt-get update && apt-get install -y --no-install-recommends \
         software-properties-common \
     && add-apt-repository -y ppa:deadsnakes/ppa \
