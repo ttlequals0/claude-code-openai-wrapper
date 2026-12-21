@@ -46,13 +46,13 @@ class TestAnthropicMessagesModels:
         from src.models import AnthropicMessagesRequest, AnthropicMessage
 
         request = AnthropicMessagesRequest(
-            model="claude-sonnet-4-5-20250929",
+            model="claude-sonnet-4-6",
             messages=[AnthropicMessage(role="user", content="Hello")],
             max_tokens=100,
             system="You are helpful",
         )
 
-        assert request.model == "claude-sonnet-4-5-20250929"
+        assert request.model == "claude-sonnet-4-6"
         assert len(request.messages) == 1
         assert request.max_tokens == 100
         assert request.system == "You are helpful"
@@ -62,7 +62,7 @@ class TestAnthropicMessagesModels:
         from src.models import AnthropicMessagesRequest, AnthropicMessage
 
         request = AnthropicMessagesRequest(
-            model="claude-sonnet-4-5-20250929",
+            model="claude-sonnet-4-6",
             messages=[
                 AnthropicMessage(role="user", content="Hello"),
                 AnthropicMessage(role="assistant", content="Hi there"),
@@ -86,14 +86,14 @@ class TestAnthropicMessagesModels:
         )
 
         response = AnthropicMessagesResponse(
-            model="claude-sonnet-4-5-20250929",
+            model="claude-sonnet-4-6",
             content=[AnthropicTextBlock(text="Hello!")],
             usage=AnthropicUsage(input_tokens=10, output_tokens=5),
         )
 
         assert response.type == "message"
         assert response.role == "assistant"
-        assert response.model == "claude-sonnet-4-5-20250929"
+        assert response.model == "claude-sonnet-4-6"
         assert len(response.content) == 1
         assert response.content[0].text == "Hello!"
         assert response.stop_reason == "end_turn"
@@ -110,7 +110,7 @@ class TestAnthropicMessagesEndpoint:
         response = requests.post(
             f"{BASE_URL}/v1/messages",
             json={
-                "model": "claude-sonnet-4-5-20250929",
+                "model": "claude-sonnet-4-6",
                 "max_tokens": 50,
                 "messages": [{"role": "user", "content": "Say 'test' and nothing else"}],
             },
@@ -135,7 +135,7 @@ class TestAnthropicMessagesEndpoint:
         response = requests.post(
             f"{BASE_URL}/v1/messages",
             json={
-                "model": "claude-sonnet-4-5-20250929",
+                "model": "claude-sonnet-4-6",
                 "max_tokens": 50,
                 "system": "You always respond with exactly one word.",
                 "messages": [{"role": "user", "content": "Say hello"}],
@@ -153,7 +153,7 @@ class TestAnthropicMessagesEndpoint:
         response = requests.post(
             f"{BASE_URL}/v1/messages",
             json={
-                "model": "claude-sonnet-4-5-20250929",
+                "model": "claude-sonnet-4-6",
                 "max_tokens": 100,
                 "messages": [
                     {"role": "user", "content": "My name is Alice."},
@@ -176,7 +176,7 @@ class TestAnthropicMessagesEndpoint:
         response = requests.post(
             f"{BASE_URL}/v1/messages",
             json={
-                "model": "claude-sonnet-4-5-20250929",
+                "model": "claude-sonnet-4-6",
                 "max_tokens": 50,
                 # Missing 'messages' field
             },
@@ -190,7 +190,7 @@ class TestAnthropicMessagesEndpoint:
         response = requests.post(
             f"{BASE_URL}/v1/messages",
             json={
-                "model": "claude-sonnet-4-5-20250929",
+                "model": "claude-sonnet-4-6",
                 "max_tokens": 50,
                 "messages": [{"role": "user", "content": "Hi"}],
             },

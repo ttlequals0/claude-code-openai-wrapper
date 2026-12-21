@@ -239,11 +239,11 @@ class TestChatCompletionRequest:
     def test_to_claude_options_basic(self):
         """to_claude_options() returns model."""
         request = ChatCompletionRequest(
-            model="claude-sonnet-4-5-20250929",
+            model="claude-sonnet-4-6",
             messages=[Message(role="user", content="Hi")],
         )
         options = request.to_claude_options()
-        assert options["model"] == "claude-sonnet-4-5-20250929"
+        assert options["model"] == "claude-sonnet-4-6"
 
     def test_to_claude_options_ignores_max_tokens_by_default(self):
         """max_tokens is ignored when WRAPPER_MAP_MAX_TOKENS_TO_THINKING is unset.
@@ -661,6 +661,16 @@ class TestModelCatalogue:
         from src.constants import MODEL_FALLBACK_MAP
 
         assert MODEL_FALLBACK_MAP["claude-opus-5-5"] == "claude-sonnet-5-5"
+
+    def test_retired_sonnet_45_removed_and_opus_45_fallback(self):
+        """Retired Sonnet 4.5 is gone; Opus 4.5 falls back to Sonnet 4.6."""
+        from src.constants import DEFAULT_CLAUDE_MODELS, MODEL_FALLBACK_MAP, MODEL_PRICING
+
+        retired = "claude-sonnet-4-5-20250929"
+        assert retired not in DEFAULT_CLAUDE_MODELS
+        assert retired not in MODEL_PRICING
+        assert retired not in MODEL_FALLBACK_MAP.values()
+        assert MODEL_FALLBACK_MAP["claude-opus-4-5-20251101"] == "claude-sonnet-4-6"
 
     def test_opus_56_and_sonnet_56_in_catalogue(self):
         """Opus 5.6 and Sonnet 5.6 are listed with 1M context and 128K max output."""

@@ -191,7 +191,6 @@ _ALL_MODEL_IDS = [
     "claude-opus-4-6",
     "claude-sonnet-4-6",
     "claude-opus-4-5-20251101",
-    "claude-sonnet-4-5-20250929",
     "claude-haiku-4-5-20251001",
 ]
 
@@ -267,7 +266,6 @@ MODEL_PRICING = {
     "claude-opus-4-6": _PRICING_OPUS,
     "claude-opus-4-5-20251101": _PRICING_OPUS,
     "claude-sonnet-4-6": _PRICING_SONNET,
-    "claude-sonnet-4-5-20250929": _PRICING_SONNET,
     "claude-haiku-4-5-20251001": _PRICING_HAIKU_45,
 }
 
@@ -283,7 +281,7 @@ MODEL_FALLBACK_MAP = {
     "claude-opus-4-8": "claude-sonnet-4-6",
     "claude-opus-4-7": "claude-sonnet-4-6",
     "claude-opus-4-6": "claude-sonnet-4-6",
-    "claude-opus-4-5-20251101": "claude-sonnet-4-5-20250929",
+    "claude-opus-4-5-20251101": "claude-sonnet-4-6",
 }
 
 # Effort levels supported by Claude API

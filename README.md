@@ -228,11 +228,10 @@ Cache reads are 0.1x input except Fable 5.2 (0.025x, $0.20/MTok), Fable 5.1 (0.0
 | `claude-opus-4-6` | 1M | 128K | $5 | $25 |
 | `claude-sonnet-5` | 1M | 128K | $2 | $10 |
 | `claude-sonnet-4-6` | 1M | 64K | $3 | $15 |
-| `claude-opus-4-5-20251101` | 200K | 64K | $5 | $25 |
-| `claude-sonnet-4-5-20250929` | 200K | 64K | $3 | $15 |
+| `claude-opus-4-5-20251101` (deprecated, retires January 22, 2027) | 200K | 64K | $5 | $25 |
 | `claude-haiku-4-5-20251001` | 200K | 64K | $1 | $5 |
 
-Claude 3.x models are not supported by the Claude Agent SDK. `claude-opus-4-1-20250805`, `claude-sonnet-4-20250514` and `claude-opus-4-20250514` are no longer served by the Anthropic Models API and are not in this list.
+Claude 3.x models are not supported by the Claude Agent SDK. `claude-opus-4-1-20250805`, `claude-sonnet-4-20250514` and `claude-opus-4-20250514` are no longer served by the Anthropic Models API and are not in this list. `claude-sonnet-4-5-20250929` was retired by Anthropic on November 30, 2026 and was removed; use `claude-sonnet-5-6` or `claude-sonnet-4-6`.
 
 ## Sessions
 

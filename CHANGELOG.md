@@ -36,6 +36,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `python-multipart` 0.0.34 to 0.0.37 and `urllib3` 2.8.0 to 2.8.1.
   Security floors are unchanged.
 
+### Removed
+
+- `claude-sonnet-4-5-20250929` (Sonnet 4.5), retired by Anthropic on
+  2026-11-30. Use `claude-sonnet-5-6` or `claude-sonnet-4-6`.
+- The `claude-opus-4-5-20251101` overload fallback is now `claude-sonnet-4-6`,
+  since Sonnet 4.5 is gone.
+
+### Deprecated
+
+- `claude-opus-4-5-20251101` (Opus 4.5) is deprecated by Anthropic and retires
+  on 2027-01-22. It stays in the list until then.
+
 ## [2.14.1] - 2026-12-07
 
 ### Changed

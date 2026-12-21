@@ -43,8 +43,8 @@ class TestClaudeAgentOptions:
 
     def test_options_with_model(self):
         """Test options with model specification."""
-        options = ClaudeAgentOptions(max_turns=1, model="claude-sonnet-4-5-20250929")
-        assert options.model == "claude-sonnet-4-5-20250929"
+        options = ClaudeAgentOptions(max_turns=1, model="claude-sonnet-4-6")
+        assert options.model == "claude-sonnet-4-6"
 
     def test_options_with_tools(self):
         """Test options with tool restrictions."""
@@ -141,10 +141,10 @@ class TestAPIModels:
         from src.models import ChatCompletionRequest
 
         request = ChatCompletionRequest(
-            model="claude-sonnet-4-5-20250929", messages=[{"role": "user", "content": "Hello"}]
+            model="claude-sonnet-4-6", messages=[{"role": "user", "content": "Hello"}]
         )
 
-        assert request.model == "claude-sonnet-4-5-20250929"
+        assert request.model == "claude-sonnet-4-6"
         assert len(request.messages) == 1
 
 

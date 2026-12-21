@@ -31,7 +31,7 @@ class TestModelService:
         mock_response.status_code = 200
         mock_response.json.return_value = {
             "data": [
-                {"id": "claude-sonnet-4-5-20250929", "name": "Claude Sonnet"},
+                {"id": "claude-sonnet-4-6", "name": "Claude Sonnet"},
                 {"id": "claude-haiku-4-5-20251001", "name": "Claude Haiku"},
             ]
         }
@@ -46,7 +46,7 @@ class TestModelService:
 
         assert result is not None
         assert len(result) == 2
-        assert "claude-sonnet-4-5-20250929" in result
+        assert "claude-sonnet-4-6" in result
         assert "claude-haiku-4-5-20251001" in result
 
     @pytest.mark.asyncio
