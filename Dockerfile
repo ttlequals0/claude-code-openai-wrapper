@@ -3,16 +3,24 @@
 # -----------------------------------------------------------------------------
 # Base: install Poetry and app dependencies. Shared by dev and prod stages.
 # -----------------------------------------------------------------------------
-FROM python:3.12-slim AS base
+FROM ubuntu:26.04 AS base
 
-# Install system deps (curl for Poetry installer). The upgrade picks up base
-# image packages Debian has already patched but the published tag predates,
-# e.g. openssl CVE-2026-14456. Without it those ship as trivy HIGH findings
-# that look unfixable but are not.
-RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
-    curl \
-    ca-certificates \
-    && rm -rf /var/lib/apt/lists/*
+# Ubuntu 26.04 ships Python 3.14 only, so 3.12 comes from the deadsnakes PPA.
+# pebble (base rootfs, unused here) embeds Go dependencies with open HIGH CVEs.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        software-properties-common \
+    && add-apt-repository -y ppa:deadsnakes/ppa \
+    && apt-get update && apt-get install -y --no-install-recommends \
+        python3.12 \
+        python3.12-venv \
+        curl \
+        ca-certificates \
+    && apt-get upgrade -y \
+    && apt-get purge -y software-properties-common \
+    && apt-get autoremove -y \
+    && update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.12 1 \
+    && update-alternatives --install /usr/bin/python python /usr/bin/python3.12 1 \
+    && rm -rf /usr/bin/pebble /var/lib/pebble /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 # Install Poetry globally.
 RUN curl -sSL https://install.python-poetry.org | python3 -

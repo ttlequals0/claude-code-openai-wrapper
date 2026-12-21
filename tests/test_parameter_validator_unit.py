@@ -18,7 +18,7 @@ class TestParameterValidatorValidateModel:
 
     def test_valid_model_returns_true(self):
         """Known supported model returns True."""
-        result = ParameterValidator.validate_model("claude-sonnet-4-5-20250929")
+        result = ParameterValidator.validate_model("claude-sonnet-4-6")
         assert result is True
 
     def test_unknown_model_returns_true_with_warning(self):
@@ -100,7 +100,7 @@ class TestParameterValidatorCreateEnhancedOptions:
     def basic_request(self):
         """Create a basic chat completion request for testing."""
         return ChatCompletionRequest(
-            model="claude-sonnet-4-5-20250929",
+            model="claude-sonnet-4-6",
             messages=[Message(role="user", content="Hello")],
         )
 
@@ -108,7 +108,7 @@ class TestParameterValidatorCreateEnhancedOptions:
         """Basic request options are extracted correctly."""
         options = ParameterValidator.create_enhanced_options(basic_request)
         assert "model" in options
-        assert options["model"] == "claude-sonnet-4-5-20250929"
+        assert options["model"] == "claude-sonnet-4-6"
 
     def test_max_turns_added_when_provided(self, basic_request):
         """max_turns is added to options when provided."""
@@ -257,7 +257,7 @@ class TestCompatibilityReporter:
     def minimal_request(self):
         """Request with minimal parameters."""
         return ChatCompletionRequest(
-            model="claude-sonnet-4-5-20250929",
+            model="claude-sonnet-4-6",
             messages=[Message(role="user", content="Hello")],
         )
 
@@ -270,7 +270,7 @@ class TestCompatibilityReporter:
     def test_stream_identified_as_supported(self):
         """Stream parameter is identified as supported."""
         request = ChatCompletionRequest(
-            model="claude-sonnet-4-5-20250929",
+            model="claude-sonnet-4-6",
             messages=[Message(role="user", content="Hello")],
             stream=True,
         )
@@ -280,7 +280,7 @@ class TestCompatibilityReporter:
     def test_user_identified_as_supported(self):
         """User parameter is identified as supported (for logging)."""
         request = ChatCompletionRequest(
-            model="claude-sonnet-4-5-20250929",
+            model="claude-sonnet-4-6",
             messages=[Message(role="user", content="Hello")],
             user="test_user",
         )
@@ -290,7 +290,7 @@ class TestCompatibilityReporter:
     def test_temperature_unsupported_when_not_default(self):
         """Non-default temperature is flagged as unsupported."""
         request = ChatCompletionRequest(
-            model="claude-sonnet-4-5-20250929",
+            model="claude-sonnet-4-6",
             messages=[Message(role="user", content="Hello")],
             temperature=0.8,
         )
@@ -301,7 +301,7 @@ class TestCompatibilityReporter:
     def test_top_p_unsupported_when_not_default(self):
         """Non-default top_p is flagged as unsupported."""
         request = ChatCompletionRequest(
-            model="claude-sonnet-4-5-20250929",
+            model="claude-sonnet-4-6",
             messages=[Message(role="user", content="Hello")],
             top_p=0.9,
         )
@@ -311,7 +311,7 @@ class TestCompatibilityReporter:
     def test_max_tokens_unsupported(self):
         """max_tokens is flagged as unsupported."""
         request = ChatCompletionRequest(
-            model="claude-sonnet-4-5-20250929",
+            model="claude-sonnet-4-6",
             messages=[Message(role="user", content="Hello")],
             max_tokens=500,
         )
@@ -321,7 +321,7 @@ class TestCompatibilityReporter:
     def test_stop_sequences_unsupported(self):
         """stop sequences are flagged as unsupported."""
         request = ChatCompletionRequest(
-            model="claude-sonnet-4-5-20250929",
+            model="claude-sonnet-4-6",
             messages=[Message(role="user", content="Hello")],
             stop=["END"],
         )
@@ -331,7 +331,7 @@ class TestCompatibilityReporter:
     def test_penalties_unsupported(self):
         """presence_penalty and frequency_penalty are flagged as unsupported."""
         request = ChatCompletionRequest(
-            model="claude-sonnet-4-5-20250929",
+            model="claude-sonnet-4-6",
             messages=[Message(role="user", content="Hello")],
             presence_penalty=0.5,
             frequency_penalty=0.5,
@@ -343,7 +343,7 @@ class TestCompatibilityReporter:
     def test_logit_bias_unsupported(self):
         """logit_bias is flagged as unsupported."""
         request = ChatCompletionRequest(
-            model="claude-sonnet-4-5-20250929",
+            model="claude-sonnet-4-6",
             messages=[Message(role="user", content="Hello")],
             logit_bias={"hello": 2.0},
         )

@@ -112,6 +112,16 @@ _MODEL_OVERRIDES = {
         "default_max_output": 64_000,
         "max_output_limit": 128_000,
     },
+    "claude-opus-5-6": {
+        "context_window": 1_000_000,
+        "default_max_output": 64_000,
+        "max_output_limit": 128_000,
+    },
+    "claude-sonnet-5-6": {
+        "context_window": 1_000_000,
+        "default_max_output": 64_000,
+        "max_output_limit": 128_000,
+    },
     "claude-opus-5-5": {
         "context_window": 1_000_000,
         "default_max_output": 64_000,
@@ -168,6 +178,8 @@ _MODEL_OVERRIDES = {
 _ALL_MODEL_IDS = [
     "claude-fable-5-2",
     "claude-fable-5-1",
+    "claude-opus-5-6",
+    "claude-sonnet-5-6",
     "claude-opus-5-5",
     "claude-sonnet-5-5",
     "claude-haiku-5-5",
@@ -179,7 +191,6 @@ _ALL_MODEL_IDS = [
     "claude-opus-4-6",
     "claude-sonnet-4-6",
     "claude-opus-4-5-20251101",
-    "claude-sonnet-4-5-20250929",
     "claude-haiku-4-5-20251001",
 ]
 
@@ -205,7 +216,7 @@ CLAUDE_MODELS = (
 # stores it in RESOLVED_DEFAULT_MODEL. DEFAULT_MODEL_FALLBACK is used until/if
 # that resolution succeeds.
 DEFAULT_MODEL_ENV: Optional[str] = os.getenv("DEFAULT_MODEL")
-DEFAULT_MODEL_FALLBACK = "claude-sonnet-5-5"
+DEFAULT_MODEL_FALLBACK = "claude-sonnet-5-6"
 DEFAULT_MODEL = DEFAULT_MODEL_ENV or DEFAULT_MODEL_FALLBACK
 RESOLVED_DEFAULT_MODEL: Optional[str] = None
 
@@ -228,9 +239,10 @@ _PRICING_SONNET = {"input": 3.0, "output": 15.0, "cache_read": 0.30, "cache_writ
 _PRICING_OPUS = {"input": 5.0, "output": 25.0, "cache_read": 0.50, "cache_write": 6.25}
 _PRICING_HAIKU_45 = {"input": 1.0, "output": 5.0, "cache_read": 0.10, "cache_write": 1.25}
 _PRICING_FABLE = {"input": 10.0, "output": 50.0, "cache_read": 1.00, "cache_write": 12.50}
-# Newer tiers break the 0.1x cache-read ratio: Fable 5.1/5.2 are 0.025x, Opus 5.5 is 0.05x.
+# Newer tiers break the 0.1x cache-read ratio: Fable 5.1/5.2 are 0.025x, Opus and Sonnet 5.5/5.6 are 0.05x.
 _PRICING_FABLE_51 = {"input": 10.0, "output": 50.0, "cache_read": 0.25, "cache_write": 12.50}
 _PRICING_FABLE_52 = {"input": 8.0, "output": 40.0, "cache_read": 0.20, "cache_write": 10.0}
+# Same prices for 5.5 and 5.6.
 _PRICING_OPUS_55 = {"input": 4.0, "output": 20.0, "cache_read": 0.20, "cache_write": 5.0}
 _PRICING_SONNET_5 = {"input": 2.0, "output": 10.0, "cache_read": 0.20, "cache_write": 2.50}
 _PRICING_SONNET_55 = {"input": 2.0, "output": 10.0, "cache_read": 0.10, "cache_write": 2.50}
@@ -241,6 +253,8 @@ MODEL_PRICING = {
     "claude-fable-5-2": _PRICING_FABLE_52,
     "claude-fable-5-1": _PRICING_FABLE_51,
     "claude-fable-5": _PRICING_FABLE,
+    "claude-opus-5-6": _PRICING_OPUS_55,
+    "claude-sonnet-5-6": _PRICING_SONNET_55,
     "claude-opus-5-5": _PRICING_OPUS_55,
     "claude-sonnet-5-5": _PRICING_SONNET_55,
     "claude-haiku-5-5": _PRICING_HAIKU_55,
@@ -252,7 +266,6 @@ MODEL_PRICING = {
     "claude-opus-4-6": _PRICING_OPUS,
     "claude-opus-4-5-20251101": _PRICING_OPUS,
     "claude-sonnet-4-6": _PRICING_SONNET,
-    "claude-sonnet-4-5-20250929": _PRICING_SONNET,
     "claude-haiku-4-5-20251001": _PRICING_HAIKU_45,
 }
 
@@ -262,12 +275,13 @@ WEB_SEARCH_COST_USD = 0.01
 # Fallback model mapping: when an Opus model is overloaded, fall back to Sonnet
 # Sourced from Claude Code's FallbackTriggeredError pattern
 MODEL_FALLBACK_MAP = {
+    "claude-opus-5-6": "claude-sonnet-5-6",
     "claude-opus-5-5": "claude-sonnet-5-5",
     "claude-opus-5": "claude-sonnet-5",
     "claude-opus-4-8": "claude-sonnet-4-6",
     "claude-opus-4-7": "claude-sonnet-4-6",
     "claude-opus-4-6": "claude-sonnet-4-6",
-    "claude-opus-4-5-20251101": "claude-sonnet-4-5-20250929",
+    "claude-opus-4-5-20251101": "claude-sonnet-4-6",
 }
 
 # Effort levels supported by Claude API

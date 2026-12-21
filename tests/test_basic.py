@@ -92,7 +92,7 @@ def test_openai_sdk():
 
         # Simple test - use a model supported by Claude Agent SDK
         response = client.chat.completions.create(
-            model="claude-sonnet-4-5-20250929",  # Use newer model supported by SDK
+            model="claude-sonnet-4-6",  # Use newer model supported by SDK
             messages=[{"role": "user", "content": "Say 'Hello, World!' and nothing else."}],
             max_tokens=50,
         )
@@ -128,7 +128,7 @@ def test_streaming():
         client = OpenAI(base_url="http://localhost:8000/v1", api_key=api_key)
 
         stream = client.chat.completions.create(
-            model="claude-sonnet-4-5-20250929",  # Use newer model supported by SDK
+            model="claude-sonnet-4-6",  # Use newer model supported by SDK
             messages=[{"role": "user", "content": "Count from 1 to 3."}],
             stream=True,
         )

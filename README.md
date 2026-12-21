@@ -55,7 +55,7 @@ docker run -d -p 8000:8000 \
 docker run -d -p 8000:8000 \
   -v ~/.claude:/root/.claude \
   --name claude-wrapper \
-  ttlequals0/claude-code-openai-wrapper:2.14.1
+  ttlequals0/claude-code-openai-wrapper:2.15.0
 
 # Or build locally (prod stage is the default target)
 docker build --platform linux/amd64 -t claude-wrapper:local .
@@ -88,7 +88,7 @@ If `API_KEY` is unset, the server asks at startup whether to generate one. That 
 | `AWS_REGION` / `AWS_DEFAULT_REGION` / `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY` | Bedrock credentials | - |
 | `CLAUDE_CODE_USE_VERTEX` | Enable Google Vertex AI backend | `false` |
 | `ANTHROPIC_VERTEX_PROJECT_ID` / `CLOUD_ML_REGION` / `GOOGLE_APPLICATION_CREDENTIALS` | Vertex credentials | - |
-| `DEFAULT_MODEL` | Model used when a request names none. Unset: latest Sonnet when `ANTHROPIC_API_KEY` is set, else `claude-sonnet-5-5`. | auto |
+| `DEFAULT_MODEL` | Model used when a request names none. Unset: latest Sonnet when `ANTHROPIC_API_KEY` is set, else `claude-sonnet-5-6`. | auto |
 | `FAST_MODEL` | Speed and cost optimized model alias | `claude-haiku-5-5` |
 | `CLAUDE_MODELS_OVERRIDE` | Comma-separated model IDs for `/v1/models`. Overrides the live and static lists. | - |
 | `MODEL_LIST_CACHE_TTL_SECONDS` | Cache TTL for live `/v1/models` results | `3600` |
@@ -142,7 +142,7 @@ curl -X POST http://localhost:8000/v1/chat/completions \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer your-api-key-if-required" \
   -d '{
-    "model": "claude-sonnet-5-5",
+    "model": "claude-sonnet-5-6",
     "messages": [{"role": "user", "content": "What is 2 + 2?"}],
     "stream": true
   }'
@@ -159,7 +159,7 @@ client = OpenAI(
 )
 
 response = client.chat.completions.create(
-    model="claude-sonnet-5-5",
+    model="claude-sonnet-5-6",
     messages=[
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "Explain quantum computing in one paragraph."}
@@ -169,14 +169,14 @@ print(response.choices[0].message.content)
 
 # With Claude Code tools enabled
 response = client.chat.completions.create(
-    model="claude-sonnet-5-5",
+    model="claude-sonnet-5-6",
     messages=[{"role": "user", "content": "What files are in the current directory?"}],
     extra_body={"enable_tools": True}
 )
 
 # Streaming
 stream = client.chat.completions.create(
-    model="claude-sonnet-5-5",
+    model="claude-sonnet-5-6",
     messages=[{"role": "user", "content": "Explain quantum computing"}],
     stream=True
 )
@@ -203,21 +203,23 @@ A system message replaces Claude Code's default system prompt. More examples are
 
 Model IDs, context windows and pricing come from the Anthropic models docs (`platform.claude.com/docs/en/models/overview`, pricing page) and are mirrored in `src/constants.py`.
 
-With `ANTHROPIC_API_KEY` set, `/v1/models` returns Anthropic's live catalogue (cached for `MODEL_LIST_CACHE_TTL_SECONDS`) and the wrapper picks the latest Sonnet as the default at startup. Without it (Bedrock, Vertex or Claude CLI auth), the static list below is served and `claude-sonnet-5-5` is the default. `CLAUDE_MODELS_OVERRIDE=a,b,c` pins the list regardless of auth.
+With `ANTHROPIC_API_KEY` set, `/v1/models` returns Anthropic's live catalogue (cached for `MODEL_LIST_CACHE_TTL_SECONDS`) and the wrapper picks the latest Sonnet as the default at startup. Without it (Bedrock, Vertex or Claude CLI auth), the static list below is served and `claude-sonnet-5-6` is the default. `CLAUDE_MODELS_OVERRIDE=a,b,c` pins the list regardless of auth.
 
 ### Latest
 | Model | Context | Max output | Input $/MTok | Output $/MTok |
 |-------|---------|-----------|-------------|--------------|
 | `claude-fable-5-2` | 1M | 128K | $8 | $40 |
-| `claude-opus-5-5` | 1M | 128K | $4 | $20 |
-| `claude-sonnet-5-5` (static default) | 1M | 128K | $2 | $10 |
+| `claude-opus-5-6` | 1M | 128K | $4 | $20 |
+| `claude-sonnet-5-6` (static default) | 1M | 128K | $2 | $10 |
 | `claude-haiku-5-5` | 1M | 128K | $0.10 | $0.50 |
 
-Cache reads are 0.1x input except Fable 5.2 (0.025x, $0.20/MTok), Fable 5.1 (0.025x, $0.25/MTok), Opus 5.5 (0.05x, $0.20/MTok) and Sonnet 5.5 (0.05x, $0.10/MTok). Haiku 5.5 prompts over 100K tokens bill at 5x the listed rate ($0.50/$2.50, cache read $0.05, cache write $0.625); the cost tracker uses the base tier.
+Cache reads are 0.1x input except Fable 5.2 (0.025x, $0.20/MTok), Fable 5.1 (0.025x, $0.25/MTok), Opus 5.5 and 5.6 (0.05x, $0.20/MTok) and Sonnet 5.5 and 5.6 (0.05x, $0.10/MTok). Haiku 5.5 prompts over 100K tokens bill at 5x the listed rate ($0.50/$2.50, cache read $0.05, cache write $0.625); the cost tracker uses the base tier.
 
 ### Legacy (active, consider migrating)
 | Model | Context | Max output | Input $/MTok | Output $/MTok |
 |-------|---------|-----------|-------------|--------------|
+| `claude-opus-5-5` | 1M | 128K | $4 | $20 |
+| `claude-sonnet-5-5` | 1M | 128K | $2 | $10 |
 | `claude-fable-5-1` | 1M | 128K | $10 | $50 |
 | `claude-fable-5` | 1M | 128K | $10 | $50 |
 | `claude-opus-5` | 1M | 128K | $5 | $25 |
@@ -226,11 +228,10 @@ Cache reads are 0.1x input except Fable 5.2 (0.025x, $0.20/MTok), Fable 5.1 (0.0
 | `claude-opus-4-6` | 1M | 128K | $5 | $25 |
 | `claude-sonnet-5` | 1M | 128K | $2 | $10 |
 | `claude-sonnet-4-6` | 1M | 64K | $3 | $15 |
-| `claude-opus-4-5-20251101` | 200K | 64K | $5 | $25 |
-| `claude-sonnet-4-5-20250929` | 200K | 64K | $3 | $15 |
+| `claude-opus-4-5-20251101` (deprecated, retires January 22, 2027) | 200K | 64K | $5 | $25 |
 | `claude-haiku-4-5-20251001` | 200K | 64K | $1 | $5 |
 
-Claude 3.x models are not supported by the Claude Agent SDK. `claude-opus-4-1-20250805`, `claude-sonnet-4-20250514` and `claude-opus-4-20250514` are no longer served by the Anthropic Models API and are not in this list.
+Claude 3.x models are not supported by the Claude Agent SDK. `claude-opus-4-1-20250805`, `claude-sonnet-4-20250514` and `claude-opus-4-20250514` are no longer served by the Anthropic Models API and are not in this list. `claude-sonnet-4-5-20250929` was retired by Anthropic on November 30, 2026 and was removed; use `claude-sonnet-5-6` or `claude-sonnet-4-6`.
 
 ## Sessions
 
@@ -238,13 +239,13 @@ Pass a `session_id` to keep conversation context across requests:
 
 ```python
 response1 = client.chat.completions.create(
-    model="claude-sonnet-5-5",
+    model="claude-sonnet-5-6",
     messages=[{"role": "user", "content": "My name is Alice."}],
     extra_body={"session_id": "my-session"}
 )
 
 response2 = client.chat.completions.create(
-    model="claude-sonnet-5-5",
+    model="claude-sonnet-5-6",
     messages=[{"role": "user", "content": "What's my name?"}],
     extra_body={"session_id": "my-session"}
 )
@@ -291,7 +292,7 @@ Pass OpenAI-format tool definitions. The wrapper injects them into Claude's syst
 
 ```python
 response = client.chat.completions.create(
-    model="claude-sonnet-5-5",
+    model="claude-sonnet-5-6",
     messages=[{"role": "user", "content": "What's the weather in NYC?"}],
     tools=[{
         "type": "function",
@@ -323,7 +324,7 @@ Set `response_format` to get JSON back:
 
 ```python
 response = client.chat.completions.create(
-    model="claude-sonnet-5-5",
+    model="claude-sonnet-5-6",
     messages=[{"role": "user", "content": "List 3 colors with hex codes"}],
     response_format={"type": "json_object"}
 )

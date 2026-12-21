@@ -239,11 +239,11 @@ class TestChatCompletionRequest:
     def test_to_claude_options_basic(self):
         """to_claude_options() returns model."""
         request = ChatCompletionRequest(
-            model="claude-sonnet-4-5-20250929",
+            model="claude-sonnet-4-6",
             messages=[Message(role="user", content="Hi")],
         )
         options = request.to_claude_options()
-        assert options["model"] == "claude-sonnet-4-5-20250929"
+        assert options["model"] == "claude-sonnet-4-6"
 
     def test_to_claude_options_ignores_max_tokens_by_default(self):
         """max_tokens is ignored when WRAPPER_MAP_MAX_TOKENS_TO_THINKING is unset.
@@ -661,6 +661,50 @@ class TestModelCatalogue:
         from src.constants import MODEL_FALLBACK_MAP
 
         assert MODEL_FALLBACK_MAP["claude-opus-5-5"] == "claude-sonnet-5-5"
+
+    def test_retired_sonnet_45_removed_and_opus_45_fallback(self):
+        """Retired Sonnet 4.5 is gone; Opus 4.5 falls back to Sonnet 4.6."""
+        from src.constants import DEFAULT_CLAUDE_MODELS, MODEL_FALLBACK_MAP, MODEL_PRICING
+
+        retired = "claude-sonnet-4-5-20250929"
+        assert retired not in DEFAULT_CLAUDE_MODELS
+        assert retired not in MODEL_PRICING
+        assert retired not in MODEL_FALLBACK_MAP.values()
+        assert MODEL_FALLBACK_MAP["claude-opus-4-5-20251101"] == "claude-sonnet-4-6"
+
+    def test_opus_56_and_sonnet_56_in_catalogue(self):
+        """Opus 5.6 and Sonnet 5.6 are listed with 1M context and 128K max output."""
+        from src.constants import DEFAULT_CLAUDE_MODELS, MODEL_METADATA
+
+        for model_id in ("claude-opus-5-6", "claude-sonnet-5-6"):
+            assert model_id in DEFAULT_CLAUDE_MODELS
+            meta = MODEL_METADATA[model_id]
+            assert meta["context_window"] == 1_000_000
+            assert meta["default_max_output"] == 64_000
+            assert meta["max_output_limit"] == 128_000
+
+    def test_opus_56_and_sonnet_56_pricing(self):
+        """Opus 5.6 and Sonnet 5.6 carry the 0.05x cache-read tiers."""
+        from src.constants import MODEL_PRICING
+
+        assert MODEL_PRICING["claude-opus-5-6"] == {
+            "input": 4.0,
+            "output": 20.0,
+            "cache_read": 0.20,
+            "cache_write": 5.0,
+        }
+        assert MODEL_PRICING["claude-sonnet-5-6"] == {
+            "input": 2.0,
+            "output": 10.0,
+            "cache_read": 0.10,
+            "cache_write": 2.50,
+        }
+
+    def test_opus_56_falls_back_to_sonnet_56(self):
+        """Opus 5.6 overload fallback is Sonnet 5.6."""
+        from src.constants import MODEL_FALLBACK_MAP
+
+        assert MODEL_FALLBACK_MAP["claude-opus-5-6"] == "claude-sonnet-5-6"
 
     def test_retired_ids_removed_from_every_table(self):
         """Models no longer served by the API are gone from every catalogue table."""
