@@ -48,6 +48,26 @@ class TestCalculateCost:
         cost = calculate_cost("claude-sonnet-5-5", usage)
         assert cost == pytest.approx(2.0 + 10.0 + 0.10 + 2.50)
 
+    def test_opus_56_pricing(self):
+        usage = UsageRecord(
+            input_tokens=1_000_000,
+            output_tokens=1_000_000,
+            cache_read_tokens=1_000_000,
+            cache_creation_tokens=1_000_000,
+        )
+        cost = calculate_cost("claude-opus-5-6", usage)
+        assert cost == pytest.approx(4.0 + 20.0 + 0.20 + 5.0)
+
+    def test_sonnet_56_pricing(self):
+        usage = UsageRecord(
+            input_tokens=1_000_000,
+            output_tokens=1_000_000,
+            cache_read_tokens=1_000_000,
+            cache_creation_tokens=1_000_000,
+        )
+        cost = calculate_cost("claude-sonnet-5-6", usage)
+        assert cost == pytest.approx(2.0 + 10.0 + 0.10 + 2.50)
+
     def test_haiku_55_pricing(self):
         usage = UsageRecord(
             input_tokens=1_000_000,

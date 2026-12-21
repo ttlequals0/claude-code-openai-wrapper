@@ -5,6 +5,37 @@ All notable changes to the Claude Code OpenAI Wrapper project will be documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.15.0] - 2026-12-21
+
+### Added
+
+- `claude-opus-5-6` (Opus 5.6) and `claude-sonnet-5-6` (Sonnet 5.6): 1M
+  context, 128K max output, adaptive thinking that is always on, default
+  effort medium. Opus 5.6 is $4/$20 per MTok and Sonnet 5.6 is $2/$10, with
+  cache read at 0.05x input ($0.20 and $0.10) and 5-minute cache write at
+  $5 and $2.50. Opus 5.5 and Sonnet 5.5 stay available at the same prices.
+
+### Changed
+
+- `DEFAULT_MODEL_FALLBACK` moves from `claude-sonnet-5-5` to
+  `claude-sonnet-5-6`, as it did when 5.5 shipped. Set `DEFAULT_MODEL` to keep
+  a different default.
+- `claude-opus-5-6` overload fallback is `claude-sonnet-5-6`.
+- README model tables list the 5.6 models as current and move Opus 5.5 and
+  Sonnet 5.5 to the legacy table. Examples and `.env.example` use
+  `claude-sonnet-5-6`.
+- `claude-agent-sdk` pinned to 0.2.201 (bundled Claude CLI 2.1.354), up from
+  0.2.190 (CLI 2.1.337). The release adds options this wrapper does not use
+  and keeps `RateLimitEvent` and `RateLimitInfo` unchanged. Folds the open
+  automated bump PRs for 0.2.194 and 0.2.201.
+- Direct dependency lines raised: `uvicorn` ^0.56.0 to ^0.58.0,
+  `sse-starlette` ^3.7.1 to ^4.0.1, and in the dev group `openai` ^3.66.0 to
+  ^3.74.1, `mypy` ^2.4.1 to ^2.5.0 and `hypothesis` ^6.122.0 to ^6.177.1.
+- Lock refreshed, including `fastapi` 0.165.2 to 0.168.4, `starlette` 1.10.0
+  to 1.11.2, `mcp` 2.3.0 to 2.4.0, `authlib` 1.9.11 to 1.10.0,
+  `python-multipart` 0.0.34 to 0.0.37 and `urllib3` 2.8.0 to 2.8.1.
+  Security floors are unchanged.
+
 ## [2.14.1] - 2026-12-07
 
 ### Changed
